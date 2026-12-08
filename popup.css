@@ -1,0 +1,37 @@
+/* Dark violet dashboard theme */
+:root {
+  --bg: #241F3F; --panel: #2E2852; --panel-hover: #362F60; --line: #3D3568;
+  --ink: #ECEAF7; --muted: #8E88B3; --accent: #6E5CF6; --accent-2: #9A7BFF;
+  --glow: linear-gradient(90deg, #F5847A, #C86DE8 55%, #6E5CF6);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { width: 310px; margin: 0; padding: 16px; background: var(--bg); color: var(--ink);
+  font: 12.5px/1.5 "JetBrains Mono", "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; }
+header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
+h1 { font-size: 16px; font-weight: 700; margin: 0; }
+h1::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 2px; background: var(--glow); vertical-align: 1px; }
+.total { margin: 0; color: var(--muted); }
+.list { list-style: none; margin: 0 0 14px; padding: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.row { width: 100%; display: flex; align-items: center; gap: 10px; padding: 11px 12px; border: 0; border-top: 1px solid var(--line);
+  background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.list li:first-child .row { border-top: 0; }
+.row:hover { background: var(--panel-hover); }
+.row:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent-2); outline-offset: -2px; }
+.bar { width: 8px; height: 8px; border-radius: 2px; flex: none; }
+.name { flex: 1; }
+.count { min-width: 26px; height: 26px; padding: 0 7px; display: grid; place-items: center; border-radius: 13px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; font-weight: 700; font-variant-numeric: tabular-nums;
+  box-shadow: 0 2px 10px rgba(110, 92, 246, .45); }
+.count.zero { background: none; box-shadow: none; color: var(--muted); font-weight: 400; }
+.closed { color: var(--muted); font-size: 11px; }
+.primary { width: 100%; padding: 8px; border: 1px solid var(--accent); border-radius: 999px; background: transparent; color: var(--ink);
+  font: inherit; cursor: pointer; }
+.primary:hover { background: var(--accent); }
+details { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+summary { cursor: pointer; color: var(--muted); }
+summary::marker { color: var(--accent-2); }
+.toggle { display: flex; gap: 8px; align-items: center; padding: 4px 0; }
+input[type="checkbox"] { accent-color: var(--accent); }
+.note { color: var(--muted); font-size: 11px; margin: 10px 0 0; }
+.empty { padding: 14px 12px; color: var(--muted); }
